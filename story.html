@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">Our Scrapbook ♥</a>
+            <div class="nav-links">
+                <a href="index.html">Main</a>
+                <a href="story.html" class="active">Our Story</a>
+                <a href="image.html">Memories</a>
+                <a href="letter.html">Love Letter</a>
+                <a href="reason.html">Reasons</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Our Story</h1>
+            <p>From Grade 11 crush, panliligaw, to celebrating our anniversary today.</p>
+        </header>
+
+        <section class="timeline">
+            <div class="timeline-item">
+                <span class="timeline-stage">Chapter 1 • First Meet & Confession</span>
+                <h2>Where It All Started</h2>
+                <p>Back in Grade 11, pagkita pa lang nako nimo, na-fall na dayon ko nimo—bisan og nakaingon ko sa una og "bayot ni siya?" hahaha! Idol kaayo taka ato kay gwapo na, bright pa gyud. Pagka-groupmates nato, nag-step back ko kay abi nako naa na kay laing naibgan, pero ganahan gihapon kaayo ko mo-chat nimo. After a few months, ako na gyud ang ni-confess!</p>
+                <button type="button" class="confess-btn" onclick="toggleConfessModal()">💌 Click to See My Confession Message</button>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-stage">Chapter 2 • Panliligaw Stage</span>
+                <h2>Asking Mama & 2–3 Months of Effort</h2>
+                <p>As time went by, ikaw na ang mas na-fall harder nako. Gipakita gyud nimo unsa ka ka-sincere katong nananghid ka sa akoang mama kung pwede ba ko nimo ligawan. Our panliligaw stage lasted for around 2 to 3 months, ug thankful kaayo ko sa tanan nimong effort, pasensya, ug care ato nga panahon.</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-stage">Chapter 3 • When I Said Yes</span>
+                <h2>From Bus Ride to Our First Kiss</h2>
+                <p>Then came the day I finally said yes—katong naa ta sa bus padulong nangaligo ilaha Cha! Didto pud nahitabo atoang first kiss, huyy kaigat tawn hahaha! Grabe akoang kalipay ato kay wala gyud ko nag-expect nga ang akoang crush ug idol sa una, uyab na nako.</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-stage">Chapter 4 • Ups & Downs</span>
+                <h2>Growing Stronger Through Everything</h2>
+                <p>Of course, our relationship was not always easy. We had busy school days, small misunderstandings, tampuhan, and tiring moments as students. Pero bisan og kapoy usahay, we always chose to talk things out, say sorry, and understand each other instead of giving up.</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-stage">Chapter 5 • Now</span>
+                <h2>Happy Anniversary, Bebeneloves!</h2>
+                <p>Now, we are celebrating another year together! Happy anniversary, bebeneloves! Salamat kay nagpabilin ka sa akoang kiliran gikan sa una hangtod karon. Excited pa ko sa daghan pang years, memories, ug dreams nga atoang kab-oton together. I love you always!</p>
+            </div>
+        </section>
+
+        <footer>
+            Made with all my love for our Anniversary ♥
+        </footer>
+    </div>
+
+    <div id="confess-modal" class="popup-overlay" onclick="closeConfessModal(event)">
+        <div class="confess-dual-wrapper" onclick="event.stopPropagation()">
+            <div class="dual-phone-stage">
+                <div class="phone-frame confess-iphone">
+                    <div class="phone-notch"></div>
+                    <div class="iphone-chat-topbar">
+                        <span>← plastic bag</span>
+                        <span>Part 1</span>
+                    </div>
+                    <div class="iphone-chat-screen">
+                        <div class="chat-bubble received">
+                            <p>Unsa mana baa</p>
+                        </div>
+                        <div class="chat-bubble sent">
+                            <p>Karon rako mong kuan jas ha HAHAHAH sa true na admire ko nimo but not that love ha admiration ra this is not a confession gipahibalo ra taka</p>
+                        </div>
+                        <div class="chat-bubble received">
+                            <p>Gwapo lage ko aynata maryyy</p>
+                        </div>
+                        <div class="chat-bubble received">
+                            <p>Unsa may ma admire nako tawn oy</p>
+                        </div>
+                        <div class="chat-bubble sent">
+                            <p>Everything</p>
+                        </div>
+                        <div class="chat-bubble sent">
+                            <p>Luoda</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phone-frame confess-iphone">
+                    <div class="phone-notch"></div>
+                    <div class="iphone-chat-topbar">
+                        <span>← plastic bag</span>
+                        <span>Part 2</span>
+                    </div>
+                    <div class="iphone-chat-screen">
+                        <div class="chat-bubble sent">
+                            <p>Hoy wala koy lain intention ha admire rajud na no feelings nga nakuan mao rajud na for rainier only</p>
+                        </div>
+                        <div class="chat-bubble sent">
+                            <p>Joke ra</p>
+                        </div>
+                        <div class="chat-bubble received">
+                            <p>Jemon mary</p>
+                        </div>
+                        <div class="chat-bubble received">
+                            <p>Gets ra nako mary dw mauwaw ka kay gwapo ko</p>
+                        </div>
+                        <div class="chat-bubble received">
+                            <p>Maryyyy sulti lng ko katugon nakoooo so if dili gae ko kareply lams na haaa</p>
+                        </div>
+                        <div class="chat-bubble sent">
+                            <p>Katug na jad</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="confess-close-pill" onclick="toggleConfessModal()">Close Confession ✕</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

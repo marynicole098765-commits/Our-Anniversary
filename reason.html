@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reasons Why I Love You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">Our Scrapbook ♥</a>
+            <div class="nav-links">
+                <a href="index.html">Main</a>
+                <a href="story.html">Our Story</a>
+                <a href="image.html">Memories</a>
+                <a href="letter.html">Love Letter</a>
+                <a href="reasons.html" class="active">Reasons</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Reasons Why I Love You</h1>
+            <p>Tap any card to flip it over.</p>
+        </header>
+
+        <section class="cards-grid">
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-inner">
+                    <div class="flip-front">Reason #1 ♥</div>
+                    <div class="flip-back">The way you always make me feel safe, heard, and genuinely cared for.</div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-inner">
+                    <div class="flip-front">Reason #2 🤎</div>
+                    <div class="flip-back">Your smile and your laugh—instant mood booster nako bisag unsa ko ka-stressed.</div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-inner">
+                    <div class="flip-front">Reason #3 💌</div>
+                    <div class="flip-back">How patient and supportive you are with my dreams and goals.</div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-inner">
+                    <div class="flip-front">Reason #4 ✨</div>
+                    <div class="flip-back">Every ordinary day feels like an adventure whenever I’m with you.</div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            Made with all my love for our Anniversary ♥
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

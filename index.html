@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIRUS ALERT!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Dancing+Script:wght@600;700&family=Oswald:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <div id="prank-screen">
+        <div class="virus-box" id="virus-stage">
+            <svg class="skull-svg" viewBox="0 0 120 120" width="105" height="105" aria-hidden="true">
+                <circle cx="60" cy="44" r="28" fill="#ffffff"/>
+                <rect x="47" y="64" width="26" height="18" rx="4" fill="#ffffff"/>
+                <circle cx="49" cy="43" r="7" fill="#c80000"/>
+                <circle cx="71" cy="43" r="7" fill="#c80000"/>
+                <polygon points="60,50 55,58 65,58" fill="#c80000"/>
+                <line x1="53" y1="74" x2="53" y2="82" stroke="#c80000" stroke-width="3"/>
+                <line x1="60" y1="74" x2="60" y2="82" stroke="#c80000" stroke-width="3"/>
+                <line x1="67" y1="74" x2="67" y2="82" stroke="#c80000" stroke-width="3"/>
+                <line x1="22" y1="88" x2="98" y2="112" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+                <line x1="98" y1="88" x2="22" y2="112" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="20" cy="87" r="7" fill="#ffffff"/>
+                <circle cx="100" cy="87" r="7" fill="#ffffff"/>
+                <circle cx="20" cy="113" r="7" fill="#ffffff"/>
+                <circle cx="100" cy="113" r="7" fill="#ffffff"/>
+            </svg>
+            <h1 class="virus-alert-heading">VIRUS ALERT!</h1>
+            <p class="virus-sub-alert">WARNING! THREAT DETECTED!</p>
+            <p class="virus-text" id="virus-log">A MALICIOUS ITEM HAS BEEN DETECTED</p>
+            <div class="progress-wrap">
+                <div class="progress-bar" id="virus-bar"></div>
+            </div>
+            <p class="virus-status" id="virus-status">Scanning system... 0% (20s remaining)</p>
+        </div>
+
+        <div class="prank-reveal" id="prank-stage">
+            <h1 class="prank-title">It's a prank - from Mary 😂♥</h1>
+            <p class="prank-sub">Kuyawan ka no? Hahaha! Ayaw kabalaka, dili ni virus.</p>
+            <h2 class="ready-text">Ready naka sa akoang gift?</h2>
+            <button type="button" class="btn-open" onclick="openGift()">Oo, Ready Na! Open Gift ♥</button>
+        </div>
+    </div>
+
+    <div id="solve-first-modal" class="popup-overlay">
+        <div class="popup-card">
+            <div class="popup-badge">SCREENLOCK CHALLENGE</div>
+            <h2 class="popup-heading">but first isolve usa...</h2>
+            <p class="popup-message">Solve these 6 problems to get the 6-digit passcode. You only have <strong>3 attempts</strong>.</p>
+            <div class="math-list">
+                <div><strong>1)</strong> You have 6 apples and take 6 away. How many are left?</div>
+                <div><strong>2)</strong> A pig has 4 legs and a bird has 2 wings. Add them together.</div>
+                <div><strong>3)</strong> There are 9 candles lit and you blow out all 9. How many stay lit?</div>
+                <div><strong>4)</strong> A square has 4 corners and a pentagon has 5. Add them together.</div>
+                <div><strong>5)</strong> You hold 12 coins and all 12 slip away. How many do you still hold?</div>
+                <div><strong>6)</strong> Two cats each have 3 toys. How many toys in total?</div>
+            </div>
+            <button type="button" class="btn-open" onclick="goToScreenlock()">Go to Screenlock 🔒</button>
+        </div>
+    </div>
+
+    <div id="phone-lock-screen" class="lock-overlay">
+        <div class="dual-phone-stage">
+            <div class="phone-frame problem-phone" id="problem-phone">
+                <div class="phone-notch"></div>
+                <div class="problem-phone-badge">PROBLEMS</div>
+                <h2 class="lock-title">Solve First</h2>
+                <p class="lock-sub">Get the 6 digits for the screenlock</p>
+                <div class="lock-problems-list">
+                    <div><strong>1)</strong> You have 6 apples and take 6 away. How many are left?</div>
+                    <div><strong>2)</strong> A pig has 4 legs and a bird has 2 wings. Add them together.</div>
+                    <div><strong>3)</strong> There are 9 candles lit and you blow out all 9. How many stay lit?</div>
+                    <div><strong>4)</strong> A square has 4 corners and a pentagon has 5. Add them together.</div>
+                    <div><strong>5)</strong> You hold 12 coins and all 12 slip away. How many do you still hold?</div>
+                    <div><strong>6)</strong> Two cats each have 3 toys. How many toys in total?</div>
+                </div>
+            </div>
+
+            <div class="phone-frame keypad-phone" id="phone-frame">
+                <div class="phone-notch"></div>
+                <div class="lock-icon" id="lock-icon">🔒</div>
+                <h2 class="lock-title" id="lock-title">Enter Passcode</h2>
+                <p class="lock-sub" id="lock-sub">Attempts left: <span id="attempts-left">3</span></p>
+
+                <div class="pin-dots" id="pin-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="lock-error" id="lock-error"></div>
+
+                <div class="keypad" id="keypad">
+                    <button type="button" onclick="pressKey('1')">1</button>
+                    <button type="button" onclick="pressKey('2')">2</button>
+                    <button type="button" onclick="pressKey('3')">3</button>
+                    <button type="button" onclick="pressKey('4')">4</button>
+                    <button type="button" onclick="pressKey('5')">5</button>
+                    <button type="button" onclick="pressKey('6')">6</button>
+                    <button type="button" onclick="pressKey('7')">7</button>
+                    <button type="button" onclick="pressKey('8')">8</button>
+                    <button type="button" onclick="pressKey('9')">9</button>
+                    <button type="button" class="key-fn" onclick="clearPin()">CLR</button>
+                    <button type="button" onclick="pressKey('0')">0</button>
+                    <button type="button" class="key-fn" onclick="deleteKey()">⌫</button>
+                </div>
+
+                <div class="locked-permanent" id="locked-permanent">
+                    <h3>ALL LOCKED!</h3>
+                    <p>3 wrong attempts used. Everything is locked now.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="anniv-popup" class="popup-overlay">
+        <div class="popup-card">
+            <div class="popup-badge">UNLOCKED ♥</div>
+            <h2 class="popup-heading">Happy Anniversary!</h2>
+            <p class="popup-message">You solved it, bebeloves. Happy Anniversary and thank you for every memory we share. Welcome to our scrapbook.</p>
+            <button type="button" class="btn-open" onclick="closeAnnivPopup()">See Our Scrapbook ♥</button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">Our Scrapbook ♥</a>
+            <div class="nav-links">
+                <a href="index.html" class="active">Main</a>
+                <a href="story.html">Our Story</a>
+                <a href="image.html">Memories</a>
+                <a href="letter.html">Love Letter</a>
+                <a href="reason.html">Reasons</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Happy Anniversary</h1>
+            <p>From the days of panliligaw up to where we are today, every single chapter with you has been my favorite.</p>
+        </header>
+
+        <section class="timer-box">
+            <h2 id="timer-heading">Counting Down To 3 Years (Dec 6)</h2>
+            <p class="timer-note" id="timer-subnote">Almost 3 years with you, bebeloves - turning 3 this December 6!</p>
+            <div class="timer-grid">
+                <div class="time-unit">
+                    <span id="days">0</span>
+                    <small>Days</small>
+                </div>
+                <div class="time-unit">
+                    <span id="hours">0</span>
+                    <small>Hours</small>
+                </div>
+                <div class="time-unit">
+                    <span id="minutes">0</span>
+                    <small>Minutes</small>
+                </div>
+                <div class="time-unit">
+                    <span id="seconds">0</span>
+                    <small>Seconds</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-cards">
+            <a href="story.html" class="menu-card">
+                <h3>Our Story 🤎</h3>
+                <p>From panliligaw, getting to know each other, to where we are now.</p>
+            </a>
+            <a href="image.html" class="menu-card">
+                <h3>Our Memories 📸</h3>
+                <p>Favorite snapshots and moments we have captured along the way.</p>
+            </a>
+            <a href="letter.html" class="menu-card">
+                <h3>Love Letter 💌</h3>
+                <p>A personal message written straight from my heart for you.</p>
+            </a>
+            <a href="reason.html" class="menu-card">
+                <h3>Why I Love You ♥</h3>
+                <p>Little reasons why I still choose you every single day.</p>
+            </a>
+        </section>
+
+        <footer>
+            Made with all my love for our Anniversary ♥
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
